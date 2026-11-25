@@ -59,7 +59,7 @@ export class LoginComponent implements OnInit {
             next: (res) => {
                 const token = res.token;
 
-                sessionStorage.setItem(this.sessionService.jwtToken, token);
+                this.sessionService.saveToken(token);
 
                 this.router.navigate(['/dashboard']);
 

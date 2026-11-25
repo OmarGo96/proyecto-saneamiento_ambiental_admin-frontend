@@ -4,6 +4,24 @@ import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {CompanyDocumentsResponse} from '../models/company-document.interface';
 
+export interface UpdateCompanyPayload {
+    habitaciones?: number;
+    denominacion?: string | null;
+    nombre_establecimiento?: string;
+    domicilio_fiscal?: string | null;
+    calle?: string | null;
+    no_interior?: string | null;
+    no_exterior?: string | null;
+    cp?: string | null;
+    colonia?: string | null;
+    propietario_nombre?: string | null;
+}
+
+export interface UpdateCompanyResponse {
+    ok: boolean;
+    message: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -30,8 +48,8 @@ export class CompaniesService {
         return this.httpClient.get<CompanyDocumentsResponse>(`${this.url}/company-documents/${companyUuid}/${year}`);
     }
 
-    updateBedrooms(companyId: any, data: any): Observable<any> {
-        return this.httpClient.put(`${this.url}/companies/updateBedrooms/${companyId}`, data);
+    updateCompany(companyUuid: string, payload: UpdateCompanyPayload): Observable<UpdateCompanyResponse> {
+        return this.httpClient.put<UpdateCompanyResponse>(`${this.url}/companies/update/${companyUuid}`, payload);
     }
 
     unlinkCompany(data: any, companyId: any): Observable<any> {

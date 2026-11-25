@@ -22,104 +22,126 @@
             </div>
         </div>
 
-        @if (bedroomsForm) {
+        @if (companyForm) {
             <section class="bg-white border rounded-xl p-4 sm:p-6 md:p-8 space-y-5">
-                <div>
-                    <div class="px-0 sm:px-4">
-                        <h3 class="text-base md:text-lg font-semibold text-gray-900">{{ company.denominacion }}</h3>
-                        <p class="max-w-2xl text-sm text-gray-500">{{ company.localidad }}, {{ company.estado }}</p>
-                    </div>
-                    <div class="mt-6 border-t border-gray-100">
-                        <dl class="divide-y divide-gray-100">
-                            <div class="px-0 sm:px-4 py-4 sm:py-6 sm:grid sm:grid-cols-3 sm:gap-4">
-                                <dt class="text-sm font-medium text-gray-900">Denominación</dt>
-                                <dd class="mt-1 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-                                    {{ company.denominacion }}
-                                </dd>
+                <div class="px-0 sm:px-4">
+                    <h3 class="text-base md:text-lg font-semibold text-gray-900">{{ company.denominacion }}</h3>
+                    <p class="max-w-2xl text-sm text-gray-500">{{ company.localidad }}, {{ company.estado }}</p>
+                </div>
+
+                <form [formGroup]="companyForm" (ngSubmit)="updateCompany()" class="px-0 sm:px-4 space-y-6 border-t border-gray-100 pt-6">
+                    <div class="space-y-4">
+                        <h4 class="text-sm font-semibold uppercase text-gray-500">Datos generales</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="flex flex-col gap-1">
+                                    <label for="denominacion" class="text-sm font-medium text-gray-900">Denominación *</label>
+                                    <input pInputText id="denominacion" formControlName="denominacion" class="w-full"/>
+                                    @if (hasError('denominacion', 'required') || hasError('denominacion', 'pattern')) {
+                                        <small class="text-red-500">Este campo es obligatorio</small>
+                                    }
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label for="nombre_establecimiento" class="text-sm font-medium text-gray-900">Nombre establecimiento *</label>
+                                    <input pInputText id="nombre_establecimiento" formControlName="nombre_establecimiento" class="w-full"/>
+                                    @if (hasError('nombre_establecimiento', 'required') || hasError('nombre_establecimiento', 'pattern')) {
+                                        <small class="text-red-500">Este campo es obligatorio</small>
+                                    }
+                                </div>
+                            <div class="flex flex-col gap-1 sm:col-span-2">
+                                <label for="propietario_nombre" class="text-sm font-medium text-gray-900">Propietario</label>
+                                <input pInputText id="propietario_nombre" formControlName="propietario_nombre" maxlength="150" class="w-full"/>
+                                @if (hasError('propietario_nombre', 'maxlength')) {
+                                    <small class="text-red-500">Máximo 150 caracteres</small>
+                                }
                             </div>
-                            <div class="px-0 sm:px-4 py-4 sm:py-6 sm:grid sm:grid-cols-3 sm:gap-4">
-                                <dt class="text-sm font-medium text-gray-900">Nombre establecimiento</dt>
-                                <dd class="mt-1 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-                                    {{ company.nombre_establecimiento }}
-                                </dd>
+                            <div class="flex flex-col gap-1">
+                                <label for="habitaciones" class="text-sm font-medium text-gray-900">Habitaciones *</label>
+                                <p-input-number inputId="habitaciones" formControlName="habitaciones" [min]="1" [useGrouping]="false" class="w-full"/>
+                                @if (hasError('habitaciones', 'required')) {
+                                    <small class="text-red-500">Este campo es obligatorio</small>
+                                }
+                                @if (hasError('habitaciones', 'min')) {
+                                    <small class="text-red-500">Debe ser mayor a 0</small>
+                                }
                             </div>
-                            <div class="px-0 sm:px-4 py-4 sm:py-6 sm:grid sm:grid-cols-3 sm:gap-4">
-                                <dt class="text-sm font-medium text-gray-900">Dirección fiscal</dt>
-                                <dd class="mt-1 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-                                    <p>{{ company.domicilio_fiscal }}</p>
-                                    <p>
-                                        <span>CALLE: </span>
-                                        @if (company.calle) {
-                                            {{ company.calle }}
-                                        } @else {
-                                            <span class="italic text-gray-400">SIN CALLE</span>
-                                        }
-                                    </p>
-                                    <p>
-                                        <span>No. Interior: </span>
-                                        @if (company.no_interior) {
-                                            {{ company.no_interior }}
-                                        } @else {
-                                            <span class="italic text-gray-400">SN</span>
-                                        },
-                                        <span>No. Exterior: </span>
-                                        @if (company.no_interior) {
-                                            {{ company.no_interior }}
-                                        } @else {
-                                            <span class="italic text-gray-400">SN</span>
-                                        }
-                                    </p>
-                                    <p>
-                                        <span>Código postal: </span>
-                                        @if (company.cp) {
-                                            {{ company.cp }}
-                                        } @else {
-                                            <span class="italic text-gray-400">SIN CP</span>
-                                        },
-                                        <span>Colonia: </span>
-                                        @if (company.colonia) {
-                                            {{ company.colonia }}
-                                        } @else {
-                                            <span class="italic text-gray-400">NULL</span>
-                                        }
-                                    </p>
-                                    <p>
-                                        {{ company.localidad }}, {{ company.municipio }}, {{ company.estado }}
-                                    </p>
-                                </dd>
-                            </div>
-                            <div class="px-0 sm:px-4 py-4 sm:py-6 sm:grid sm:grid-cols-3 sm:gap-4">
-                                <dt class="text-sm font-medium text-gray-900">Propietario</dt>
-                                <dd class="mt-1 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-                                    {{ company.propietario_nombre }}
-                                </dd>
-                            </div>
-                            <div class="px-0 sm:px-4 py-4 sm:py-6 sm:grid sm:grid-cols-3 sm:gap-4">
-                                <dt class="text-sm font-medium text-gray-900">Inicio de operación</dt>
-                                <dd class="mt-1 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
+                            <div class="flex flex-col gap-1">
+                                <span class="text-sm font-medium text-gray-900">Inicio de operación</span>
+                                <span class="text-sm text-gray-700 py-2">
                                     @if (company.fecha_inicio_operacion) {
                                         {{ company.fecha_inicio_operacion | date }}
                                     } @else {
                                         <span class="italic text-gray-400">SIN FECHA</span>
                                     }
-                                </dd>
+                                </span>
                             </div>
-                            <div class="px-0 sm:px-4 py-4 sm:py-6 sm:grid sm:grid-cols-3 sm:gap-4">
-                                <dt class="text-sm font-medium text-gray-900">Habitaciones</dt>
-                                <dd class="mt-1 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-                                    <form [formGroup]="bedroomsForm" class="flex flex-col sm:flex-row gap-3">
-                                        <p-input-number formControlName="habitaciones" inputId="integeronly"/>
-                                        <p-button
-                                            label="Actualizar habitaciones"
-                                            [loading]="isUpdating"
-                                            (click)="updateBedrooms()"
-                                        />
-                                    </form>
-                                </dd>
-                            </div>
-                        </dl>
+                        </div>
                     </div>
-                </div>
+
+                    <div class="space-y-4">
+                        <h4 class="text-sm font-semibold uppercase text-gray-500">Dirección fiscal</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex flex-col gap-1 sm:col-span-2">
+                                <label for="domicilio_fiscal" class="text-sm font-medium text-gray-900">Domicilio fiscal *</label>
+                                <input pInputText id="domicilio_fiscal" formControlName="domicilio_fiscal" class="w-full"/>
+                                @if (hasError('domicilio_fiscal', 'required') || hasError('domicilio_fiscal', 'pattern')) {
+                                    <small class="text-red-500">Este campo es obligatorio</small>
+                                }
+                            </div>
+                                <div class="flex flex-col gap-1">
+                                    <label for="calle" class="text-sm font-medium text-gray-900">Calle</label>
+                                    <input pInputText id="calle" formControlName="calle" maxlength="100" class="w-full"/>
+                                    @if (hasError('calle', 'maxlength')) {
+                                        <small class="text-red-500">Máximo 100 caracteres</small>
+                                    }
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label for="colonia" class="text-sm font-medium text-gray-900">Colonia *</label>
+                                    <input pInputText id="colonia" formControlName="colonia" maxlength="45" class="w-full"/>
+                                    @if (hasError('colonia', 'required') || hasError('colonia', 'pattern')) {
+                                        <small class="text-red-500">Este campo es obligatorio</small>
+                                    }
+                                    @if (hasError('colonia', 'maxlength')) {
+                                        <small class="text-red-500">Máximo 45 caracteres</small>
+                                    }
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label for="no_exterior" class="text-sm font-medium text-gray-900">No. Exterior</label>
+                                    <input pInputText id="no_exterior" formControlName="no_exterior" maxlength="45" class="w-full"/>
+                                    @if (hasError('no_exterior', 'maxlength')) {
+                                        <small class="text-red-500">Máximo 45 caracteres</small>
+                                    }
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label for="no_interior" class="text-sm font-medium text-gray-900">No. Interior</label>
+                                    <input pInputText id="no_interior" formControlName="no_interior" maxlength="45" class="w-full"/>
+                                    @if (hasError('no_interior', 'maxlength')) {
+                                        <small class="text-red-500">Máximo 45 caracteres</small>
+                                    }
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label for="cp" class="text-sm font-medium text-gray-900">Código postal</label>
+                                    <input pInputText id="cp" formControlName="cp" maxlength="5" class="w-full"/>
+                                    @if (hasError('cp', 'maxlength')) {
+                                        <small class="text-red-500">Máximo 5 caracteres</small>
+                                    }
+                                </div>
+                            <div class="flex flex-col gap-1">
+                                <span class="text-sm font-medium text-gray-900">Localidad</span>
+                                <span class="text-sm text-gray-700 py-2">{{ company.localidad }}, {{ company.municipio }}, {{ company.estado }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <p-button
+                            type="submit"
+                            label="Guardar cambios"
+                            icon="pi pi-save"
+                            [loading]="isSavingCompany"
+                            [disabled]="companyForm.pristine || companyForm.invalid"
+                        />
+                    </div>
+                </form>
             </section>
         }
 

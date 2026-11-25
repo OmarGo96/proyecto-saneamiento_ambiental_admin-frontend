@@ -6,6 +6,9 @@ import {DeclarationsDetailsComponent} from './pages/declarations-details/declara
 import {
     DeclarationsPaymentReceiptComponent
 } from './pages/declarations-payment-receipt/declarations-payment-receipt.component';
+import {
+    DeclarationsPaidWithoutReceiptComponent
+} from './pages/declarations-paid-without-receipt/declarations-paid-without-receipt.component';
 
 
 export default [
@@ -16,6 +19,10 @@ export default [
     {
         path: 'pase-caja',
         component: DeclarationsPaymentReceiptComponent
+    },
+    {
+        path: 'sin-recibo',
+        component: DeclarationsPaidWithoutReceiptComponent
     },
     {
         path: 'aceptadas',

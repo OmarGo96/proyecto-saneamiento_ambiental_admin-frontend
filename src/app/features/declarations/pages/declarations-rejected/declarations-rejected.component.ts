@@ -1,4 +1,4 @@
-import {Component, inject, OnInit, ViewChild} from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {Button, ButtonModule} from 'primeng/button';
 import {IconField, IconFieldModule} from 'primeng/iconfield';
 import {InputIcon, InputIconModule} from 'primeng/inputicon';
@@ -9,8 +9,8 @@ import {ConfirmationService, PrimeTemplate} from 'primeng/api';
 import {TableModule} from 'primeng/table';
 import {TableSkeletonComponent} from '../../../../shared/components/skeleton/table-skeleton/table-skeleton.component';
 import {DeclarationsStatus} from '../../constants/declarations-status';
-import {DeclarationsService} from '../../services/declarations.service';
 import {AlertsService} from '../../../../core/services/alerts.service';
+import {PaginatedDeclarationsListBase} from '../paginated-declarations-list.base';
 import {DialogService, DynamicDialogRef} from 'primeng/dynamicdialog';
 import {Router} from '@angular/router';
 
@@ -30,46 +30,19 @@ import {Router} from '@angular/router';
     templateUrl: './declarations-rejected.component.html',
     styleUrl: './declarations-rejected.component.scss'
 })
-export class DeclarationsRejectedComponent implements OnInit {
+export class DeclarationsRejectedComponent extends PaginatedDeclarationsListBase {
 
-    @ViewChild('table') table: any | undefined;
+    protected readonly status = 'rejected';
 
-    private declarationsService = inject(DeclarationsService)
-    private alertsService = inject(AlertsService);
     private dialogService = inject(DialogService);
     private dialogRef: DynamicDialogRef | undefined;
     private router = inject(Router);
 
-    public declarations: any;
     public declarationsStatus = DeclarationsStatus;
-    public isLoading: boolean = false;
     public isDeleting: boolean = false;
-
-    ngOnInit() {
-        this.getDeclarationsRejected()
-    }
-
-    public getDeclarationsRejected(){
-        this.isLoading = true;
-        this.declarationsService.getDeclarationsByStatus('rejected').subscribe({
-            next: res => {
-                this.isLoading = false;
-                this.declarations = res.statements;
-            },
-            error: err => {
-                this.isLoading = false;
-                this.alertsService.errorAlert(err.error.errors);
-            }
-        });
-    }
 
     public viewDeclarationDetails(declaration: any) {
         localStorage.setItem(this.declarationsService.declarationToken, btoa(encodeURIComponent(JSON.stringify(declaration))));
         this.router.navigate(['/declaraciones/detalle']);
-    }
-
-    applyFilter(event: Event) {
-        const filterValue = (event.target as HTMLInputElement).value;
-        this.table?.filterGlobal(filterValue, 'contains');
     }
 }

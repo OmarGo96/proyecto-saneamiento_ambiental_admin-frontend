@@ -40,6 +40,16 @@ export const MenuItems = [
         role: []
     },
     {
+        path: 'declaraciones/sin-recibo',
+        group: 'Declaraciones',
+        module: 'Declaraciones',
+        action: 'show',
+        title: 'Pagadas sin recibo',
+        icon: 'pi-wallet',
+        class: '',
+        role: []
+    },
+    {
         path: 'declaraciones/aceptadas',
         group: 'Declaraciones',
         module: 'Declaraciones',

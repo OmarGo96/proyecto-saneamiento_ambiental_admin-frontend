@@ -1,8 +1,8 @@
 import {Component, inject, OnInit, output} from '@angular/core';
 import {ButtonModule} from 'primeng/button';
 import {MenuModule} from 'primeng/menu';
-import {Router} from '@angular/router';
 import {MenuItem} from 'primeng/api';
+import {SessionService} from '../../../core/services/session.service';
 
 @Component({
   selector: 'app-navbar',
@@ -14,7 +14,7 @@ import {MenuItem} from 'primeng/api';
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent implements OnInit {
-    private router = inject(Router)
+    private sessionService = inject(SessionService);
     public items: MenuItem[] | undefined;
 
     public toggleSidebar = output<void>();
@@ -28,8 +28,7 @@ export class NavbarComponent implements OnInit {
                         label: 'Cerrar sesión',
                         icon: 'pi pi-sign-out',
                         command: () => {
-                            sessionStorage.clear();
-                            this.router.navigate(['auth/login']);
+                            this.sessionService.logout();
                         }
                     }
                 ]

@@ -8,19 +8,25 @@
         <p-inputicon styleClass="pi pi-search"/>
         <input type="text"
                pInputText
-               (input)="applyFilter($event)"
+               (input)="onSearch($event)"
                placeholder="Buscar registro por palabra clave"/>
     </p-iconfield>
 
     <div class="p-5 border rounded-xl text-sm">
-        @if (!isLoading) {
-            <p-table #table [value]="declarations"
+        @if (!isFirstLoad) {
+            <p-table [value]="declarations"
+                     [lazy]="true"
+                     [lazyLoadOnInit]="false"
+                     (onLazyLoad)="onLazyLoad($event)"
+                     [loading]="isLoading"
                      [paginator]="true"
-                     [rows]="10"
+                     [rows]="rows"
+                     [first]="first"
+                     [totalRecords]="totalRecords"
                      [showCurrentPageReport]="true"
-                     currentPageReportTemplate="Showing {first} to {last} from {totalRecords} records"
-                     [rowsPerPageOptions]="[10, 20, 30]"
-                     [globalFilterFields]="['company.nombre_establecimiento', 'company.licencia_funcionamiento_id', 'anio', 'mes', 'created_at', 'total_pagar']"
+                     currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+                     [rowsPerPageOptions]="rowsPerPageOptions"
+                     paginatorDropdownAppendTo="body"
                      size="small"
             >
                 <ng-template pTemplate="header">
