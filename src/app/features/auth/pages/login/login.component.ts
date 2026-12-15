@@ -37,6 +37,7 @@ export class LoginComponent implements OnInit {
     public currentYear = moment().format('YYYY');
 
     public logo = 'logo.png';
+    public background = 'url(dsa-playa-del-carmen.jpg)';
     public projectName = 'Declaración de Saneamiento Ambiental';
     public isLoading = false;
 
