@@ -73,6 +73,7 @@ export class CompaniesDetailComponent implements OnInit {
         const required = [Validators.required, Validators.pattern(/\S/)];
 
         this.companyForm = this.formBuilder.group({
+            rfc: [text(this.company.rfc), [...required, Validators.maxLength(13)]],
             denominacion: [text(this.company.denominacion), required],
             nombre_establecimiento: [text(this.company.nombre_establecimiento), required],
             domicilio_fiscal: [text(this.company.domicilio_fiscal), required],

@@ -5,6 +5,7 @@ import {Observable} from 'rxjs';
 import {CompanyDocumentsResponse} from '../models/company-document.interface';
 
 export interface UpdateCompanyPayload {
+    rfc?: string | null;
     habitaciones?: number;
     denominacion?: string | null;
     nombre_establecimiento?: string;
