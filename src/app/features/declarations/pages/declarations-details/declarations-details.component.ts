@@ -12,6 +12,7 @@ import {ConfirmationService} from 'primeng/api';
 import {MessageModule} from 'primeng/message';
 import {NgxSpinnerService} from 'ngx-spinner';
 import {DomSanitizer} from '@angular/platform-browser';
+import {FormatService} from '../../../../core/services/format.service';
 
 @Component({
     selector: 'app-declarations-details',
@@ -37,6 +38,7 @@ export class DeclarationsDetailsComponent implements OnInit {
     private alertsService = inject(AlertsService);
     private spinner = inject(NgxSpinnerService);
     private location = inject(Location);
+    private formatService = inject(FormatService);
 
     public declaration: any;
     public declarationsStatus = DeclarationsStatus;
@@ -68,8 +70,9 @@ export class DeclarationsDetailsComponent implements OnInit {
         });
     }
 
-    openPaseCaja(url: string) {
-        window.open(url, '_blank');
+    downloadPaseCaja() {
+        this.formatService.downloadPaseCaja(this.declaration)
+            .catch((message: string) => this.alertsService.errorAlert([message]));
     }
 
     goBack() {

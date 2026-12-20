@@ -2,6 +2,20 @@
 
 Todos los cambios notables del proyecto estaran documentados en este archivo.
 
+## [Feature] - 2026-12-20
+
+### ✨ Nuevas características
+
+#### Pase de caja con formato propio
+> Basado en `FORMATO_PASE_CAJA_ANGULAR.md`
+- **format.service.ts** (nuevo, `core/services`): Consume `GET /formats/pase-caja/{uuid}` con `responseType: 'blob'`
+  - `downloadPaseCaja(statement)` descarga el PDF como `Pase_caja_{folio}.pdf` (folio sin ceros a la izquierda), muestra spinner y evita dobles clics
+  - Los errores (que llegan como `Blob`) se convierten a JSON para mostrar `errors[0]` / `message`
+- **declarations-details**: El botón "Pase a caja" ya no abre la URL de Tesorería (`declaration.url`); ahora es "Descargar pase de caja" y usa el nuevo endpoint
+- **Listados de declaraciones** (`draft`, `payment-receipt`, `paid-without-receipt`, `accepted`, `rejected`): Nueva opción "Descargar pase de caja" en el menú de acciones
+  - Lógica compartida en `paginated-declarations-list.base.ts`
+- El botón/opción solo se muestra si la declaración tiene `pase_caja` y no es en ceros (`ceros == 0`)
+
 ## [Feature/Refactor/Fix] - 2026-11-25
 
 ### ✨ Nuevas características

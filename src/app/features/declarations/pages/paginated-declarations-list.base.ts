@@ -4,6 +4,7 @@ import {debounceTime, distinctUntilChanged, map, Subject, Subscription} from 'rx
 import {TableLazyLoadEvent} from 'primeng/table';
 import {DeclarationsService, DeclarationStatusFilter, Statement} from '../services/declarations.service';
 import {AlertsService} from '../../../core/services/alerts.service';
+import {FormatService} from '../../../core/services/format.service';
 
 /**
  * Shared server-side pagination + search logic for the declarations lists.
@@ -16,6 +17,7 @@ export abstract class PaginatedDeclarationsListBase implements OnInit {
 
     protected declarationsService = inject(DeclarationsService);
     protected alertsService = inject(AlertsService);
+    protected formatService = inject(FormatService);
     private destroyRef = inject(DestroyRef);
 
     private searchTerms = new Subject<string>();
@@ -44,6 +46,11 @@ export abstract class PaginatedDeclarationsListBase implements OnInit {
         });
 
         this.loadDeclarations();
+    }
+
+    public downloadPaseCaja(declaration: Statement) {
+        this.formatService.downloadPaseCaja(declaration)
+            .catch((message: string) => this.alertsService.errorAlert([message]));
     }
 
     public onLazyLoad(event: TableLazyLoadEvent) {

@@ -37,12 +37,12 @@
                                 severity="primary"
                                 (click)="getDeclaractionFormat(declaration.uuid)"
                             />
-                            @if (declaration.url) {
+                            @if (declaration.pase_caja && declaration.ceros == 0) {
                                 <p-button
                                     icon="pi pi-receipt"
-                                    label="Pase a caja"
+                                    label="Descargar pase de caja"
                                     severity="secondary"
-                                    (click)="openPaseCaja(declaration.url)"
+                                    (click)="downloadPaseCaja()"
                                 />
                             }
                         </div>
